@@ -175,3 +175,23 @@
 \newcommand{\LL}{\mathbb{L}}
 \newcommand{\DD}{\mathbb{D}}
 \newcommand{\Ra}{\Rightarrow}
+
+\newcommand{\karofeld}[1]{%
+    \par\noindent
+    \begin{tikzpicture}
+        % Breite: grösstmögliches Vielfaches von 4 mm
+        \pgfmathtruncatemacro{\anzahlkaros}{
+            floor((\linewidth-0.5pt)/4mm)
+        }
+        % Höhe: nächstgelegenes Vielfaches von 4 mm
+        \pgfmathtruncatemacro{\anzahlzeilen}{
+            floor(#1/0.4)
+        }
+        \draw[
+            step=4mm,
+            lightgray,
+            very thin
+        ] (0,0) grid (\anzahlkaros*4mm,\anzahlzeilen*4mm);
+    \end{tikzpicture}%
+    \par
+}
