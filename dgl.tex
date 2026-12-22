@@ -1,0 +1,510 @@
+\section{Differentialgleichungen}
+
+\begin{minipage}[t]{0.76\textwidth}
+    \vspace{0pt}
+    Denken Sie sich ein quaderförmiges Gefäss mit einem
+    Quadrat der Seitenlänge \SI{1}{\deci\meter} als
+    Grundfläche und einer Höhe von \SI{4}{\deci\meter}
+    (Bild rechts). Zu Beginn ist das Gefäss ganz mit
+    Wasser gefüllt. Im Boden gibt es eine kleine Öffnung
+    mit einem Querschnitt von
+    \[
+        \SI{0.005}{\square\deci\meter}
+        = \frac{1}{200}\,\mathrm{dm}^2.
+    \]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.21\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[
+            >=stealth,
+            scale=0.85,
+            every node/.style={font=\small}
+        ]
+        % Gefäss
+        \draw[thick] (0,4) -- (0,0) -- (1.4,0) -- (1.4,4);
+
+        % Wasserstand
+        \draw[dashed] (0,3) -- (1.4,3);
+
+        % Wasserhöhe h(t)
+        \draw[<->,dotted,thick]
+        (0.7,0.05) -- (0.7,2.95);
+        \node[fill=white,inner sep=2pt]
+        at (0.7,1.5) {\(h(t)\)};
+
+        % Gesamthöhe
+        \draw[<->] (2.1,0) -- (2.1,4);
+        \node[right] at (2.1,2) {\(4\,\mathrm{dm}\)};
+
+        % Breite
+        \draw[<->] (0,-0.5) -- (1.4,-0.5);
+        \node[below] at (0.7,-0.5) {\(1\,\mathrm{dm}\)};
+
+        % Ausflussöffnung
+        \fill[white] (0.63,-0.04)
+        rectangle (0.77,0.04);
+        \draw[->,thick] (0.7,-0.05) -- (0.7,-0.35);
+    \end{tikzpicture}
+\end{minipage}
+
+Durch die Öffnung fliesst Wasser aus dem Gefäss.
+Die Geschwindigkeit, mit der das Wasser ausfliesst,
+verändert sich jedoch mit der Zeit: Je niedriger
+der Wasserstand, desto kleiner die Austrittsgeschwindigkeit.
+Evangelista Torricelli (1608--1647) hat dieses Problem
+untersucht und den folgenden Zusammenhang zwischen
+Wasserstand und Austrittsgeschwindigkeit
+(in \si{\deci\meter\per\second}) gefunden:
+\[
+    v = \sqrt{2gh}
+\]
+Dabei ist \(g=\SI{98.1}{\deci\meter\per\second\squared}\)
+die Erdbeschleunigung und \(h\) die Wasserhöhe in
+Dezimetern. Mit der Näherung
+\(g\approx\SI{100}{\deci\meter\per\second\squared}\)
+folgt:
+\[
+    v = \sqrt{200\cdot h}
+\]
+Wie kann man damit berechnen, wie lange es dauert,
+bis sich das Gefäss vollständig geleert hat?
+
+Da sich der Wasserstand im Laufe der Zeit verändert,
+handelt es sich bei \(h\) um eine Funktion der Zeit:
+\(h=h(t)\). Da zu Beginn das Gefäss voll ist, gilt
+\(h(0)=4\). Das nennt man eine \textbf{Anfangsbedingung}.
+
+Ausserdem lässt sich mit der Formel zur
+Austrittsgeschwindigkeit eine Aussage zur Ableitung
+\(h'(t)\) der Funktion \(h(t)\) machen:
+
+\clearpage
+
+\textit{Herleitung der Differentialgleichung in der Klasse \dots}
+
+\karofeld{20}
+
+\clearpage
+
+
+\begin{ueb}{Aufgaben zum Einführungsbeispiel}{ueb:einfuehrung}
+
+    \begin{enumerate}
+        \item \textbf{Zur Lösung des Problems}
+
+              \begin{enumerate}
+                  \item Zeigen Sie, dass die Funktion
+                        \[
+                            h(t)=\left(c-\frac{1}{\sqrt{800}}\,t\right)^2
+                        \]
+                        die Differentialgleichung
+                        \[
+                            h'(t)=-\sqrt{\frac{h(t)}{200}}
+                        \]
+                        löst, indem Sie \(h\) in beide Seiten der Gleichung
+                        einsetzen, diese separat vereinfachen und die Ergebnisse
+                        am Schluss vergleichen. Dabei ist \(c\) eine beliebig
+                        wählbare (positive) Zahl.
+
+                  \item Bestimmen Sie \(c>0\) so, dass \(h(t)\) die
+                        Anfangsbedingung \(h(0)=4\) erfüllt.
+
+                  \item Zeichnen Sie den Graphen von \(h(t)\)
+                        (z.\,B. mit GeoGebra) und berechnen Sie die
+                        Entleerungszeit.
+              \end{enumerate}
+
+        \item \textbf{Das Problem wird angepasst}
+
+              \begin{enumerate}
+                  \item Wie ändert sich die Differentialgleichung,
+                        wenn das Problem wie folgt abgeändert wird?
+
+                        Aus einem Wasserhahn fliesst Wasser ins Gefäss,
+                        und zwar mit einer konstanten Rate von
+                        \SI{0.12}{\liter\per\second}.
+
+                  \item Untersuchen Sie, ob die in a) gefundene
+                        Differentialgleichung eine konstante Lösung
+                        besitzt, also eine Lösung der Form
+                        \[
+                            h(t)=h^*.
+                        \]
+                        Dabei ist \(h^*\) eine Konstante, die Sie finden
+                        können, indem Sie \(h(t)=h^*\) in die
+                        Differentialgleichung einsetzen.
+
+                        Eine solche Lösung heisst
+                        \textbf{Gleichgewichtslösung}.
+
+                        Wie muss man diese Lösung physikalisch
+                        interpretieren?
+
+                  \item Die Lösung der Differentialgleichung aus a)
+                        mit der Anfangsbedingung \(h(0)=1\) ist
+                        unten dargestellt.
+
+                        Interpretieren Sie Ihr in Aufgabe b)
+                        gefundenes Resultat im Lichte der Abbildung.
+
+
+                        \begin{center}
+                            \begin{tikzpicture}
+                                \begin{axis}[
+                                        width=12cm,
+                                        height=7cm,
+                                        axis lines=left,
+                                        xmin=0, xmax=150,
+                                        ymin=0, ymax=3.3,
+                                        xtick={0,20,...,140},
+                                        ytick={0.5,1,1.5,2,2.5,3},
+                                        xlabel={\(t\) [s]},
+                                        ylabel={\(h(t)\) [dm]},
+                                        %xlabel style={at={(axis description cs:1,0)},anchor=north east},
+                                        %ylabel style={at={(axis description cs:0,1)},anchor=south east},
+                                        tick label style={font=\small},
+                                        clip=false,
+                                        scale = 0.8
+                                    ]
+
+                                    % Numerische Lösung (Runge-Kutta 4. Ordnung)
+                                    \addplot[
+                                        blue,
+                                        very thick,
+                                        smooth
+                                    ] coordinates {
+                                            (0,1.000000)
+                                            (5,1.226588)
+                                            (10,1.419619)
+                                            (15,1.585970)
+                                            (20,1.730500)
+                                            (25,1.856835)
+                                            (30,1.967785)
+                                            (35,2.065590)
+                                            (40,2.152068)
+                                            (45,2.228725)
+                                            (50,2.296819)
+                                            (55,2.357413)
+                                            (60,2.411416)
+                                            (65,2.459607)
+                                            (70,2.502660)
+                                            (75,2.541160)
+                                            (80,2.575619)
+                                            (85,2.606483)
+                                            (90,2.634145)
+                                            (95,2.658953)
+                                            (100,2.681212)
+                                            (105,2.701193)
+                                            (110,2.719136)
+                                            (115,2.735255)
+                                            (120,2.749739)
+                                            (125,2.762760)
+                                            (130,2.774466)
+                                            (135,2.784993)
+                                            (140,2.794463)
+                                        };
+
+                                    % Gleichgewichtslösung
+                                    \addplot[
+                                        red,
+                                        dashed,
+                                        thick,
+                                        domain=0:145
+                                    ] {2.88};
+
+                                    % \node[
+                                    %     red,
+                                    %     anchor=south east
+                                    % ] at (axis cs:145,2.88)
+                                    % {\(h^*=2.88\)};
+
+                                    % Anfangsbedingung
+                                    \addplot[
+                                        blue,
+                                        only marks,
+                                        mark=*,
+                                        mark size=2pt
+                                    ] coordinates {(0,1)};
+
+                                \end{axis}
+                            \end{tikzpicture}
+                        \end{center}
+
+              \end{enumerate}
+    \end{enumerate}
+
+\end{ueb}
+
+
+\clearpage
+
+\subsection*{Lösungen}
+
+\begin{enumerate}
+    \item \textbf{Lösung des Problems}
+
+          \begin{enumerate}
+              \item Durch Einsetzen von \(h(t)\) erhält man auf beiden
+                    Seiten der Gleichung den gleichen Term.
+
+                    Nützlich dabei ist die Umformung
+                    \(\sqrt{800}=2\cdot\sqrt{200}\).
+
+              \item \(c=2\)
+
+              \item Entleerungszeit:
+                    \(2\cdot\sqrt{800}\) Sekunden
+                    \(\approx \SI{56.6}{\second}\).
+          \end{enumerate}
+
+    \item \textbf{Neues Problem mit Zulauf}
+
+          \begin{enumerate}
+              \item Analog zur Herleitung der ursprünglichen
+                    Differentialgleichung folgt
+                    \[
+                        h'(t)
+                        =-\sqrt{\frac{h(t)}{200}}+0.12.
+                    \]
+
+              \item \(h^*=2.88\)
+
+                    % Bei dieser Wasserhöhe sind Zu- und Abfluss
+                    % gleich gross. Der Wasserstand bleibt deshalb
+                    % konstant.
+
+              \item \dots
+                    %Die Lösung nähert sich mit zunehmender Zeit
+                    %         der Gleichgewichtslösung \(h^*=2.88\) an.
+
+                    %         Da der anfängliche Wasserstand \(h(0)=1\)
+                    %         unterhalb des Gleichgewichtswerts liegt,
+                    %         steigt der Wasserstand zunächst an.
+                    %         Die Zunahme wird mit der Zeit immer kleiner.
+                    %         Der Graph nähert sich asymptotisch der
+                    %         horizontalen Geraden \(h=2.88\).
+          \end{enumerate}
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Grundbegriffe}
+
+\begin{definition}{Differentialgleichung und Ordnung}{def:dgl}
+    Eine \textbf{Differentialgleichung} ist eine Gleichung, in der
+    eine unbekannte Funktion und ihre Ableitungen vorkommen.
+
+    % Die \textbf{Ordnung} einer Differentialgleichung ist die
+    % Ordnung der höchsten auftretenden Ableitung der gesuchten Funktion.
+\end{definition}
+
+Wir werden im Hinblick auf die Anwendungen die unabhängige Variable
+häufig mit \(t\) bezeichnen und die gesuchte Funktion mit \(f(t)\).
+Differentialgleichungen haben dann beispielsweise die Form
+\[
+    \begin{aligned}
+        f'(t)       & = -3f(t)
+                    & \qquad
+        f''(t)+f(t) & = 0      %\\[6pt]
+        % f^{(4)}(t)             & = 3t+1
+        %                        & \qquad
+        % f''(t)+f'(t) & = f(t)+3\cos(t)
+    \end{aligned}
+\]
+Weit verbreitet ist auch die Schreibweise
+\(y'(x)=-3y(x)\), wobei dann \(x\) die unabhängige Variable
+ist und die Funktion \(y(x)\) gesucht wird.
+
+Differentialgleichungen haben häufig \emph{unendlich viele Lösungen}.
+Das kann man leicht an einem Beispiel erkennen.
+Betrachten wir dazu die Differentialgleichung
+\[
+    f'(t)=\cos(t).
+\]
+Gesucht ist eine Funktion \(f(t)\) mit der Ableitung
+\(\cos(t)\). Davon gibt es viele!
+Ein Beispiel wäre \(f(t)=\sin(t)\).
+Ein anderes \(f(t)=\sin(t)+42\).
+Allgemein sind alle Funktionen der Form
+\[
+    f(t)=\sin(t)+c, \qquad c\in\R,
+\]
+Lösungen dieser Differentialgleichung.
+
+Wenn wir aber nach einer Lösung suchen, die zusätzlich
+die Eigenschaft hat, dass \(f(0)=27\) ist, dann gibt es
+nur noch eine gültige Lösung:
+\(f(t)=\sin(t)+27\).
+
+Eine solche Zusatzbedingung nennt man eine
+\textbf{Anfangsbedingung} (der Wert zur Zeit \(t=0\)).
+Eine Differentialgleichung mit vorgegebener Anfangsbedingung
+nennt man dann ein \textbf{Anfangswertproblem}.
+
+% Differentialgleichungen, die nach der höchsten Ableitung
+% der Funktion aufgelöst sind, nennt man
+% \emph{explizite}, die anderen \emph{implizite}
+% Differentialgleichungen.
+
+
+% Betrachten Sie die vier Differentialgleichungen von oben.
+% Sind es implizite oder explizite
+% Differentialgleichungen?
+% Was ist jeweils ihre Ordnung?
+% Können Sie jeweils eine Lösung angeben?
+
+
+\begin{ueb}{Lösungen von Differentialgleichungen überprüfen}{ueb:loesungen_ueberpruefen}
+    Zeigen Sie durch Einsetzen, dass die Funktion \(f(t)\) für jede
+    Wahl des Parameters \(c\) eine Lösung der angegebenen
+    Differentialgleichung ist.
+
+    Bestimmen Sie anschliessend den Wert von \(c\), sodass die
+    Lösung auch die angegebene Anfangsbedingung erfüllt.
+
+    \begin{enumerate}
+        \item
+              \[
+                  f'(t)=1+t-f(t), \qquad
+                  f(t)=t+ce^{-t}, \qquad
+                  f(0)=7
+              \]
+
+        \item
+              \[
+                  f'(t)=\frac{3f(t)}{t}+t, \qquad
+                  f(t)=ct^3-t^2, \qquad
+                  f(1)=3
+              \]
+
+        \item
+              \[
+                  t\cdot f'(t)+f(t)=\sin(t), \qquad
+                  f(t)=\frac{1}{t}(c-\cos(t)), \qquad
+                  f(\pi)=0
+              \]
+    \end{enumerate}
+\end{ueb}
+
+
+\textit{Kurzlösungen:} a) \(c=7\), b) \(c=4\), c) \(c=-1\).
+
+
+
+\clearpage
+\subsection{Anwendung: Wachstumsprozesse}
+\begin{ueb}{Natürliches Wachstum}{}
+    Je mehr teilungsfähige Zellen eine Zellkultur enthält, desto schneller wächst sie.
+    Wir bezeichnen die Anzahl der Zellen zur Zeit \(t\) mit \(P(t)\) und nehmen an,
+    dass die momentane Änderungsrate \(P'(t)\) proportional zum aktuellen Bestand ist.
+    Für eine Konstante \(k>0\) gilt also
+    \[
+        P'(t)=k\cdot P(t).
+    \]
+    \begin{enumerate}
+        \item Für \(k=1\) gilt \(P'(t)=P(t)\). Welche Funktionen stimmen mit ihrer Ableitung überein?
+        \item Für \(k=2\) gilt \(P'(t)=2\cdot P(t)\). Bei welchen Funktionen ist die Ableitung das Doppelte der Funktion?
+        \item Welche Funktionen erfüllen die Differentialgleichung \(P'(t)=\ln(2)\cdot P(t)\)?
+        \item Beschreiben Sie das Wachstumsverhalten der Zellkultur aus Teilaufgabe 3).
+    \end{enumerate}
+\end{ueb}
+
+\begin{ueb}{Von oben beschränktes Wachstum}{}
+    In einer geschlossenen Gruppe von \(N\) Personen breitet sich eine Grippe aus.
+    Mit \(I(t)\) bezeichnen wir die Anzahl der Personen, die sich bis zum Zeitpunkt \(t\)
+    angesteckt haben. Wir betrachten das vereinfachte Modell
+    \[
+        I'(t)=k\cdot\bigl(N-I(t)\bigr), \qquad I(0)=I_0,\qquad k>0.
+    \]
+    Die Differenz \(N-I(t)\) zählt die Personen, die sich noch nicht angesteckt haben.
+    Zu dieser Zahl ist die momentane Rate der Neuansteckungen proportional.
+    Sind beispielsweise nur noch halb so viele Personen übrig, die sich anstecken
+    können, so halbiert sich auch die Rate der Neuansteckungen.
+    \begin{enumerate}
+        \item Zeigen Sie durch Einsetzen, dass
+              \[
+                  I(t)=N-Ce^{-kt},\qquad C=N-I_0,
+              \]
+              die Differentialgleichung und die Anfangsbedingung erfüllt.
+        \item An einer Internatsschule leben 2500 Studierende in Wohnheimen auf dem Campus.
+              Zu Beginn sind 100 Studierende angesteckt, einen Tag später sind es 220.
+              Nach wie vielen Tagen seit Beginn haben sich gemäss diesem Modell
+              \(70\,\%\) der Studierenden angesteckt?
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\begin{ueb}{Logistisches Wachstum}{}
+    Eine Population der Grösse \(P(t)\) kann bei begrenzten Ressourcen nur bis zu
+    einer Sättigungsgrenze \(S\) wachsen. Das logistische Modell lautet
+    \[
+        P'(t)=k\cdot P(t)\cdot\bigl(S-P(t)\bigr),\qquad P(0)=P_0,\qquad k>0.
+    \]
+    Zwei Faktoren bestimmen die momentane Wachstumsrate. Der Faktor \(P(t)\)
+    beschreibt den vorhandenen Bestand, der sich vermehren kann. Der Faktor
+    \(S-P(t)\) beschreibt, wie viel Spielraum für weiteres Wachstum bleibt.
+    Bei kleinem Bestand wächst die Population annähernd exponentiell.
+    Je näher sie der Sättigungsgrenze kommt, desto stärker bremsen die knappen
+    Ressourcen das Wachstum.
+    \begin{enumerate}
+        \item Zeigen Sie für \(0<P_0<S\) durch Einsetzen, dass
+              \[
+                  P(t)=\frac{S}{1+Ce^{-kSt}},\qquad C=\frac{S-P_0}{P_0},
+              \]
+              die Differentialgleichung und die Anfangsbedingung erfüllt.
+    \end{enumerate}
+
+    Der Heilbuttbestand im Pazifik liess sich in den Jahren 1970 bis 1990 näherungsweise
+    durch dieses Modell beschreiben. Hier ist \(P(t)\) die Biomasse, also die Gesamtmasse
+    aller Heilbutte der Population in Kilogramm, und \(t\) die Zeit in Jahren. Es gelten
+    \[
+        S=8\cdot10^7\,\mathrm{kg},\qquad
+        k=8.875\cdot10^{-9}\,(\mathrm{kg}\cdot\mathrm{Jahr})^{-1}.
+    \]
+    \begin{enumerate}[resume]
+        \item Berechnen Sie die Biomasse nach einem Jahr, wenn sie zu Beginn
+              \(P(0)=2\cdot10^7\,\mathrm{kg}\) betrug.
+        \item Nach wie vielen Jahren erreicht die Biomasse \(4\cdot10^7\,\mathrm{kg}\)?
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\subsubsection*{Lösungen}
+
+\textbf{Natürliches Wachstum}
+
+Für die ersten drei Teilaufgaben ist \(C\in\mathbb{R}\) eine beliebige Konstante.
+Für eine anfangs vorhandene Zellkultur gilt \(C=P(0)>0\).
+\begin{enumerate}
+    \item \(P(t)=Ce^t\)
+    \item \(P(t)=Ce^{2t}\)
+    \item \(P(t)=C\cdot 2^t\)
+    \item Die Anzahl der Zellen verdoppelt sich in jeder Zeiteinheit.
+\end{enumerate}
+
+\textbf{Von oben beschränktes Wachstum}
+\begin{enumerate}
+    \item \(I'(t)=kCe^{-kt}=k\bigl(N-I(t)\bigr),\qquad I(0)=N-C=I_0\).
+    \item \(I(t)=2500-2400\cdot 0.95^t\), wobei \(t\) in Tagen gemessen wird.
+          Nach \(t=\dfrac{\ln(3.2)}{\ln(20/19)}\approx 22.68\) Tagen sind \(70\,\%\) der Studierenden angesteckt.
+\end{enumerate}
+
+\textbf{Logistisches Wachstum}
+\begin{enumerate}
+    \item \(P'(t)=\dfrac{kS^2Ce^{-kSt}}{(1+Ce^{-kSt})^2}
+          =kP(t)\bigl(S-P(t)\bigr),\qquad P(0)=\dfrac{S}{1+C}=P_0\).
+    \item \(P(1)=\dfrac{8\cdot10^7}{1+3e^{-0.71}}\,\mathrm{kg}
+          \approx 3.2324\cdot10^7\,\mathrm{kg}\).
+    \item Nach \(t=\dfrac{\ln 3}{0.71}\approx 1.55\) Jahren erreicht die Biomasse \(4\cdot10^7\,\mathrm{kg}\).
+\end{enumerate}
