@@ -1,49 +1,120 @@
-\subsection{Breitgefächerte Anwendungen}
-\subsubsection*{Aus der Geometrie}
-\begin{bsp}
-    {Kippende Schale - Aufgabe 155 im Buch}{}
-    Eine auf dem Gartentisch liegende Halbkugelschale aus Glas ist randvoll mit Wasser gefüllt. Um welchen Winkel muss die Schale geneigt werden, damit exakt die Hälfte des Wassers ausfliesst?
-    \begin{center}
-        \includegraphics[width = 0.4\textwidth]{media/DMK155-1.png}\hfill
-        \includegraphics[width = 0.4\textwidth]{media/DMK155-2.png}
-    \end{center}
-\end{bsp}
-\clearpage
-\subsubsection*{Aus der Physik}
+\subsection{Anwendungen}
+% \subsubsection*{Aus der Geometrie}
+% \begin{bsp}
+%     {Kippende Schale - Aufgabe 155 im Buch}{}
+%     Eine auf dem Gartentisch liegende Halbkugelschale aus Glas ist randvoll mit Wasser gefüllt. Um welchen Winkel muss die Schale geneigt werden, damit exakt die Hälfte des Wassers ausfliesst?
+%     \begin{center}
+%         \includegraphics[width = 0.4\textwidth]{media/DMK155-1.png}\hfill
+%         \includegraphics[width = 0.4\textwidth]{media/DMK155-2.png}
+%     \end{center}
+% \end{bsp}
+% \clearpage
+\subsubsection{Geschwindigkeit und Weg}
 
 Wenn ein Körper sich mit konstanter Geschwindigkeit bewegt, lässt sich der zurückgelegte Weg als das Produkt aus Zeit und Geschwindigkeit berechnen:
-$$ \Delta  s = v\cdot \Delta t$$
+\[ \Delta  s = v\cdot \Delta t\]
 Grafisch kann das Produkt aus Zeit und Geschwindigkeit als Flächeninhalt interpretiert werden:
 \begin{center}
     \includegraphics[width = 0.5\textwidth]{media/WegAlsIntegral1.png}
 \end{center}
 
-Etwas schwieriger wird es, wenn die Geschwindigkeit nicht konstant ist. Betrachten wir ein Körper, dessen Geschwindigkeit linear wächst: $v(t) = a\cdot t$. Welchen Weg legt der Körper im Zeitintervall $[t_1, t_2]$ zurück?
+Etwas schwieriger wird es, wenn die Geschwindigkeit nicht konstant ist. Betrachten wir ein Körper, dessen Geschwindigkeit linear wächst: \(v(t) = a\cdot t\). Welchen Weg legt der Körper im Zeitintervall \([t_1, t_2]\) zurück?
 
-Um den zurückgelegten Weg näherungsweise zu berechnen, teilen wir das Zeitintervall $[t_1, t_2]$ in viele kleine Intervalle und nehmen an, dass in diesen kleinen Zeitintervallen die Geschwindigkeit näherungsweise konstant ist:
+Um den zurückgelegten Weg näherungsweise zu berechnen, teilen wir das Zeitintervall \([t_1, t_2]\) in viele kleine Intervalle und nehmen an, dass in diesen kleinen Zeitintervallen die Geschwindigkeit näherungsweise konstant ist:
 \begin{center}
     \includegraphics[width = 0.5\textwidth]{media/WegAlsIntegral2.png}
 \end{center}
 Diese Näherung ist umso besser, je kleiner und zahlreicher die Zeitintervalle werden. Im Grenzfall erhalten wir:
-$$\Delta s = \int_{t_1}^{t_2} v(t) \,dt =  \int_{t_1}^{t_2} (a\cdot t) \,dt = \frac{1}{2}at_2^2-\frac{1}{2}at_1^2$$
- 
+\[\Delta s = \int_{t_1}^{t_2} v(t) \,dt =  \int_{t_1}^{t_2} (a\cdot t) \,dt = \frac{1}{2}at_2^2-\frac{1}{2}at_1^2\]
+
 \begin{satz}
     {Zurückgelegter Weg als Integral der Geschwindigkeit}{}
     Allgemein gilt:
-    $$\Delta s = \int_{t_1}^{t_2} v(t) \,dt$$
+    \[\Delta s = \int_{t_1}^{t_2} v(t) \,dt\]
 \end{satz}
 
+
+% Kapitel 4 Integralrechnung.pdf, S. 148--149, Aufgaben 157, 158 und 160
+\begin{ueb}
+    {Weg und Geschwindigkeit}{}
+    \begin{enumerate}
+        \item Die Landepiste eines Flughafens erstreckt sich von \(A\) bis \(Z\). Sie ist \(\SI{2}{\kilo\metre}\) lang. Ein Flugzeug setzt im Punkt \(L\) auf und beginnt sofort zu bremsen. Mit \(s(t)\) wird der Abstand in Metern bezeichnet, der \(t\) Sekunden nach dem Aufsetzen zwischen dem Flugzeug und dem Punkt \(A\) liegt.
+
+              Bestimme den Funktionsterm \(s(t)\) für ein Flugzeug, das mit einer Geschwindigkeit von \(\SI{120}{\metre\per\second}\) aufsetzt und mit einer konstanten Beschleunigung von \(\SI{-6}{\metre\per\second\squared}\) abbremst. Wie weit von \(A\) entfernt darf das Flugzeug höchstens aufsetzen, damit es nicht über die Piste hinausrollt?
+
+        \item Eine Biene fliegt geradlinig von einer Tulpe zu einer Rose. Ihre Geschwindigkeit \(v(t)\) in Metern pro Sekunde lässt sich durch ein Polynom dritten Grades beschreiben. Die Biene startet aus der Ruhe und landet nach drei Sekunden, also \(v(0)=v(3)=0\). Ihre maximale Geschwindigkeit von \(\SI{8}{\metre\per\second}\) erreicht sie nach zwei Sekunden.
+              \begin{enumerate}
+                  \item Welche Funktion \(v\) modelliert die Geschwindigkeit der Biene für \(0\leq t\leq 3\) (\(t\) in Sekunden)?
+                  \item Wie weit sind die beiden Blumen voneinander entfernt?
+              \end{enumerate}
+
+        \item Ein Fallschirmspringer springt in \(\SI{2500}{\metre}\) Höhe aus einem Flugzeug. Seine Fallgeschwindigkeit bei geschlossenem Fallschirm lässt sich näherungsweise durch
+              \[
+                  v(t)=50\bigl(1-e^{-0.175t}\bigr)
+              \]
+              modellieren. Dabei ist \(t\) die Zeit in Sekunden seit dem Absprung und \(v(t)\) die Geschwindigkeit in Metern pro Sekunde.
+
+              \emph{Anmerkung.} Anfangs nimmt die Fallgeschwindigkeit durch die Erdanziehung rasch zu. Mit der Geschwindigkeit wächst auch der Luftwiderstand, sodass die Geschwindigkeit später nur noch langsam zunimmt.
+              \begin{enumerate}
+                  \item Berechne die durchschnittliche Fallgeschwindigkeit in den ersten zehn Sekunden.
+                  \item Bestimme einen Funktionsterm, der die Höhe des Springers über dem Boden zur Zeit \(t\) beschreibt.
+                  \item Ein zweiter Springer springt fünf Sekunden nach dem ersten ebenfalls aus \(\SI{2500}{\metre}\) Höhe ab. Seine Fallgeschwindigkeit in Metern pro Sekunde bei geschlossenem Fallschirm wird durch
+                        \[
+                            w(t)=45\bigl(1-e^{-0.35t}\bigr)
+                        \]
+                        modelliert. Hier bezeichnet \(t\) die Zeit in Sekunden seit seinem eigenen Absprung. Welche Bedeutung hat der Flächeninhalt zwischen den Graphen von \(v\) und \(w\) im Intervall \([0,10]\)?
+              \end{enumerate}
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\subsubsection*{Lösungen}
+\begin{enumerate}
+    \item \(s(t)=s_0+120t-3t^2\) für \(0\leq t\leq20\), danach \(s(t)=s_0+1200\)
+          (\(t\) in Sekunden, \(s\) in Metern). Maximaler Abstand beim Aufsetzen \(s_0=\SI{800}{\metre}\).
+    \item \begin{enumerate}
+              \item \(v(t)=2t^2(3-t)\) für \(0\leq t\leq3\).
+              \item \(\SI{13.5}{\metre}\)
+          \end{enumerate}
+    \item \begin{enumerate}
+              \item \(\overline{v}\approx\SI{26.39}{\metre\per\second}\)
+              \item \(h(t)=2500-50t+\dfrac{2000}{7}\bigl(1-e^{-0.175t}\bigr)\) in Metern.
+              \item In den ersten zehn Sekunden nach dem jeweiligen Absprung fällt der zweite Springer rund \(\SI{61.38}{\metre}\) weiter als der erste.
+          \end{enumerate}
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsubsection{Mechanische Arbeit}
 Die gleiche Überlegung stimmt auch für die mechanische Arbeit:
 
-Die Energie, welche benötigt wird, um einen Körper gegen eine wirkende Kraft zu bewegen, wird in der Physik Arbeit genannt. Wenn die Kraft konstant ist, entspricht die Arbeit $W$ dem Produkt aus Kraft und Weg:
-$W=F\cdot \Delta s$
+Die Energie, welche benötigt wird, um einen Körper gegen eine wirkende Kraft zu bewegen, wird in der Physik Arbeit genannt. Wenn die Kraft konstant ist, entspricht die Arbeit \(W\) dem Produkt aus Kraft und Weg:
+\(W=F\cdot \Delta s\)
 \begin{bsp}
     {Arbeit bei konstanter Kraft}{}
-    Welche Arbeit muss geleistet werden, um eine Masse $m$ von der Erdoberfläche auf die (geringe) Höhe $h$ zu bringen?
+    Welche Arbeit muss geleistet werden, um eine Masse \(m\) von der Erdoberfläche auf die (geringe) Höhe \(h\) zu bringen?
 
     Zurückgelegter Weg: \(\Delta s = h\)
 
-    Wirkende Kraft (in der Nähe der Erdoberfläche): \(F = mg\)  mit $g \approx 9.81 m/s^2$
+    Wirkende Kraft (in der Nähe der Erdoberfläche): \(F = mg\)  mit \(g \approx 9.81 m/s^2\)
 
     Die Arbeit ist also
     \[W = mgh\]
@@ -56,7 +127,7 @@ $W=F\cdot \Delta s$
 \end{bsp}
 \begin{bsp}
     {Arbeit bei linear wachsender Kraft}{}
-    Eine Feder mit der Federkonstante \(k\) wird aus der Ruhelage um die Strecke \(a\) gespannt. In diesem Beispiel ist die wirkende Kraft \(F\) proportional zur Auslenkung \(x\) der Feder: \(F = k \cdot x\), wobei $k$ die Federkonstante ist. Um die Arbeit näherungsweise zu berechnen, teilen wir die Strecke \(\Delta s = a\) in viele kleine Intervalle und nehmen an, dass in diesen kleinen Wegintervallen die wirkende Kraft näherungsweise konstant ist.
+    Eine Feder mit der Federkonstante \(k\) wird aus der Ruhelage um die Strecke \(a\) gespannt. In diesem Beispiel ist die wirkende Kraft \(F\) proportional zur Auslenkung \(x\) der Feder: \(F = k \cdot x\), wobei \(k\) die Federkonstante ist. Um die Arbeit näherungsweise zu berechnen, teilen wir die Strecke \(\Delta s = a\) in viele kleine Intervalle und nehmen an, dass in diesen kleinen Wegintervallen die wirkende Kraft näherungsweise konstant ist.
 
     \begin{center}
         \includegraphics[width = 0.5\textwidth]{media/ArbeitAlsIntegral2.png}
@@ -69,5 +140,241 @@ $W=F\cdot \Delta s$
 \begin{satz}
     {Mechanische Arbeit als Integral}{}
     Allgemein gilt
-    $$W = \int_{s_1}^{s_2} F(s) \, ds$$
+    \[W = \int_{s_1}^{s_2} F(s) \, ds\]
 \end{satz}
+
+\begin{ueb}
+    {Arbeit}{}
+    Die durch die Schwerkraft verursachte Beschleunigung ist umgekehrt proportional zum Quadrat des Abstands \(r\) vom Erdmittelpunkt (genauer vom Schwerpunkt der Erde). Für \(r\) in Metern gilt
+    \[
+        g(r)=\frac{4\cdot10^{14}}{r^2}\,\si{\metre\per\second\squared}.
+    \]
+    In dieser Aufgabe vernachlässigen wir den Luftwiderstand.
+    \begin{enumerate}[label=\alph*)]
+        \item Der Erdradius beträgt ungefähr \(R=6.37\cdot10^6\,\si{\metre}\). Zeigen Sie mit diesem Wert, dass die Beschleunigung in der Nähe der Erdoberfläche ungefähr den bekannten Wert \(g\) hat.
+        \item Berechnen Sie die Energie, die benötigt wird, um einen Körper der Masse \(\SI{1}{\kilogram}\) von der Erdoberfläche auf eine Höhe von \(\SI{1000}{\kilo\metre}\) zu bringen.
+        \item Sie könnten diesem Körper die nötige kinetische Energie \(\bigl(E_{\mathrm{kin}}=\tfrac12 mv^2\bigr)\) geben, indem Sie ihn etwa mit einer Kanone senkrecht nach oben schiessen. Berechnen Sie die erforderliche Anfangsgeschwindigkeit in \(\si{\metre\per\second}\).
+        \item Drücken Sie die Energie \(E\), die benötigt wird, um einen Körper der Masse \(\SI{1}{\kilogram}\) von der Erdoberfläche auf die Höhe \(h\) zu bringen, durch \(h\) aus. Welchem Wert nähert sich \(E\), wenn \(h\) gegen unendlich geht? Welche Anfangsgeschwindigkeit in \(\si{\kilo\metre\per\second}\) gehört zu diesem Wert von \(E\)?
+        \item Die in d) berechnete Anfangsgeschwindigkeit heisst \emph{Fluchtgeschwindigkeit}. Können Sie diese Namensgebung erklären?
+        \item Was passiert mit der Fluchtgeschwindigkeit, wenn man von der fiktiven Beschleunigung \(g(r)=\frac{4\cdot10^{14}}{r}\,\si{\metre\per\second\squared}\) ausgeht?
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\subsubsection*{Lösungen}
+\begin{enumerate}[label=\alph*)]
+    \item \(g(R)\approx\SI{9.858}{\metre\per\second\squared}\)
+    \item \(E\approx8.520\cdot10^6\,\si{\joule}\)
+    \item \(v_0\approx\SI{4128}{\metre\per\second}\)
+    \item \(E(h)=4\cdot10^{14}\left(\dfrac{1}{R}-\dfrac{1}{R+h}\right)\,\si{\joule}\) für \(R\) und \(h\) in Metern.
+          \[
+              \lim_{h\to\infty}E(h)\approx6.2794\cdot10^7\,\si{\joule},
+              \qquad v_0\approx\SI{11.21}{\kilo\metre\per\second}.
+          \]
+    \item Die Fluchtgeschwindigkeit ist die kleinste Anfangsgeschwindigkeit, mit der sich der Körper ohne weiteren Antrieb beliebig weit von der Erde entfernen kann.
+    \item Es gibt keine endliche Fluchtgeschwindigkeit.
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsubsection{Wahrscheinlichkeit}
+In der Wahrscheinlichkeit werden zunächst diskrete Verteilungen betrachtet.
+\begin{bsp}
+    {Diskrete Verteilung}{}
+    Wir werfen einen fairen Würfel zehnmal unabhängig voneinander. Wie gross ist die Wahrscheinlichkeit, dass wir mindestens zwei und höchstens fünf Sechsen würfeln?
+
+    Die Zufallsvariable \(X\) zählt die gewürfelten Sechsen. Sie ist binomialverteilt mit \(n=10\) und \(p=\frac16\). Für genau \(k\) Sechsen gilt
+    \[
+        P(X=k)=\binom{10}{k}\left(\frac16\right)^k\left(\frac56\right)^{10-k}.
+    \]
+    \begin{center}
+        \begin{tikzpicture}
+            \begin{axis}[
+                    width=0.93\linewidth,height=5.6cm,
+                    axis lines=left,xmin=-0.75,xmax=10.85,ymin=0,ymax=0.37,
+                    xtick={0,...,10},ytick={0.1,0.2,0.3},ymajorgrids,
+                    xlabel={Anzahl Sechsen \(k\)},ylabel={\(P(X=k)\)},
+                    xlabel style={at={(axis description cs:0.5,-0.13)},anchor=north},
+                    ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+                    tick label style={font=\small},tick align=outside
+                ]
+                % Die Balkengrenzen liegen jeweils eine halbe Einheit neben k.
+                \addplot[ybar interval,fill=blue!15,draw=blue!55!black] coordinates {
+                        (-0.5,0.161505582890) (0.5,0.323011165780) (1.5,0)
+                    };
+                \addplot[ybar interval,fill=orange!65,draw=orange!55!black] coordinates {
+                        (1.5,0.290710049202) (2.5,0.155045359574) (3.5,0.054265875851)
+                        (4.5,0.013023810204) (5.5,0)
+                    };
+                \addplot[ybar interval,fill=blue!15,draw=blue!55!black] coordinates {
+                        (5.5,0.002170635034) (6.5,0.000248072575) (7.5,0.000018605443)
+                        (8.5,0.000000826909) (9.5,0.000000016538) (10.5,0)
+                    };
+            \end{axis}
+        \end{tikzpicture}
+    \end{center}
+    Jeder Balken hat die Breite \(1\) und die Höhe \(P(X=k)\). Sein Flächeninhalt ist also \(1\cdot P(X=k)=P(X=k)\). Zusammen haben alle Balken den Flächeninhalt \(1\).
+
+    Die gesuchte Wahrscheinlichkeit entspricht dem \textbf{Flächeninhalt der vier orangefarbenen Balken}.
+    %Sie reichen von \(1.5\) bis \(5.5\) und gehören zu \(k=2,3,4,5\).
+    \[
+        P(2\leq X\leq 5)=\sum_{k=2}^{5}P(X=k)
+        \approx 0.5130=51.30\,\%.
+    \]
+\end{bsp}
+
+\clearpage
+\begin{bsp}
+    {Dichtefunktion}{}
+    Wie gross ist die Wahrscheinlichkeit, dass eine zufällig ausgewählte 18-jährige Person zwischen \(\SI{1.73}{\metre}\) und \(\SI{1.74}{\metre}\) gross ist?
+
+    Die Körpergrösse \(X\) in Metern kann im Gegensatz zur Anzahl gewürfelter Sechsen auch Zwischenwerte annehmen. Wir modellieren sie als stetige Zufallsvariable.
+
+    Stellen wir die Verteilung der Körpergrössen in einem Histogramm dar, so wählen wir die Höhe jedes Balkens so, dass sein Flächeninhalt der Wahrscheinlichkeit für das jeweilige Grössenintervall entspricht. Je feiner wir die Intervalle wählen, desto schmaler werden die Balken. Ihre Kontur nähert sich einer Kurve an. Die zugehörige Funktion \(f\) heisst \textbf{Dichtefunktion}.
+
+    \begin{center}
+        \begin{tikzpicture}[x=1.6cm,y=2.6cm,>=stealth,
+                declare function={dichte(\x)=0.84*exp(-0.5*((\x-1.05)/1.22)^2);}]
+            \fill[orange!60] (0.48,0) -- plot[domain=0.48:2.32,samples=60]
+            (\x,{dichte(\x)}) -- (2.32,0) -- cycle;
+            \draw[orange!55!black] (0.48,0) -- (0.48,{dichte(0.48)})
+            (2.32,0) -- (2.32,{dichte(2.32)});
+            \draw[blue!55!black,thick] plot[domain=-1.35:4.1,samples=100]
+            (\x,{dichte(\x)});
+            \draw[->] (-1.5,0) -- (4.4,0) node[right] {\(x\)};
+            \draw[->] (0,-.05) -- (0,1.02) node[above] {\(y\)};
+            \node[below left] at (0,0) {\(0\)};
+            \node[below] at (0.48,0) {\(a\)};
+            \node[below] at (2.32,0) {\(b\)};
+            \node at (1.4,.34) {\(A\)};
+            \node[above right,blue!55!black] at (3,{dichte(3)}) {\(f\)};
+        \end{tikzpicture}
+    \end{center}
+
+    Der Flächeninhalt \(A\) unter dem Graphen von \(f\) im Intervall \([a,b]\) gibt die Wahrscheinlichkeit an, dass \(X\) einen Wert in diesem Intervall annimmt. Es gilt
+    \[
+        P(a\leq X\leq b)=\int_a^b f(x)\,dx.
+    \]
+    Für die Körpergrösse der 18-Jährigen erhalten wir somit
+    \[
+        P(1.73\leq X\leq 1.74)=\int_{1.73}^{1.74} f(x)\,dx.
+    \]
+\end{bsp}
+
+\clearpage
+% integrieren-do-it.pdf, S. 196--199, Aufgaben 21--25
+\begin{ueb}{Wartezeiten und Wahrscheinlichkeiten}{}
+    Die Wartezeit \(T\) bis zur Annahme eines Anrufs wird in Minuten gemessen.
+    Wir verwenden für \(\lambda>0\) die Dichtefunktion
+    \[
+        f(t)=\begin{cases}
+            0                      & \text{für } t<0,     \\
+            \lambda e^{-\lambda t} & \text{für } t\geq 0.
+        \end{cases}
+    \]
+    \begin{enumerate}
+        \item Die Telefonzentrale einer Firma wird durch \(\lambda=0.07\) beschrieben.
+              \begin{enumerate}
+                  \item Zeichnen Sie den Graphen von \(f\) im Intervall \([0,60]\). Inwiefern passt sein Verlauf zur beschriebenen Situation?
+                  \item Berechnen Sie \(\int_0^{60} f(x)\,dx\) und interpretieren Sie das Ergebnis.
+                  \item Die Wahrscheinlichkeit, dass ein Anruf innerhalb von \(t\) Minuten beantwortet wird, beträgt \(\int_0^t f(x)\,dx\). Berechnen Sie dieses Integral in Abhängigkeit von \(t\geq 0\).
+                  \item Berechnen Sie \(\int_0^\infty f(x)\,dx\). Warum passt das Ergebnis zur Situation?
+              \end{enumerate}
+
+              % \item Wir untersuchen die Wartezeiten von \(N\) Anrufenden. Dazu zerlegen wir \([0,60]\) in \(n\) gleich lange Intervalle der Breite \(\Delta t\). Der Mittelpunkt von \([t_{i-1},t_i]\) sei \(\bar t_i\).
+              % \begin{enumerate}
+              %     \item Die Fläche unter dem Graphen von \(f\) im Intervall \([t_{i-1},t_i]\) ist die Wahrscheinlichkeit, dass ein Anruf in diesem Zeitraum beantwortet wird. Nähern Sie diese Fläche durch ein Rechteck mit der Höhe \(f(\bar t_i)\) an. Wie gross ist sein Flächeninhalt?
+              %     \item Wie lange haben die Personen, deren Anruf in diesem Intervall beantwortet wird, insgesamt gewartet? Verwenden Sie \(\bar t_i\) als mittlere Wartezeit dieser Personen.
+              %     \item Geben Sie die Näherungssummen für die gesamte Wartezeit und die mittlere Wartezeit pro Anruf an. Vernachlässigen Sie dabei Wartezeiten über 60 Minuten.
+              % \end{enumerate}
+
+        \item Bei einer anderen Firma gilt \(\lambda=0.2\).
+              \begin{enumerate}
+                  \item Skizzieren Sie den Graphen von \(f\).
+                  \item Wie wahrscheinlich ist es, dass ein Anruf in der ersten Minute beantwortet wird?
+                  \item Wie wahrscheinlich ist es, dass eine Kundin mindestens fünf Minuten warten muss?
+                  \item Die mittlere Wartezeit ist der \emph{Erwartungswert} \(\mu=\int_0^\infty t\,f(t)\,dt\).
+                        \begin{enumerate}
+                            \item Zeigen Sie \(F(t) = -(t+\frac{1}{\lambda})e^{-\lambda t}\) ist eine Stammfunktion von \(t\,f(t)\).
+                            \item Zeigen Sie, dass die mittlere Wartezeit fünf Minuten beträgt.
+                            \item Warum widerspricht dies dem Ergebnis aus c) nicht?
+                        \end{enumerate} .
+
+
+                  \item Der \emph{Median} \(m\) erfüllt \(P(T\leq m)=P(T\geq m)=\tfrac12\). Zeigen Sie, dass der Median der Wartezeit ungefähr \(3.5\) Minuten beträgt.
+              \end{enumerate}
+        \item In einem Fastfood-Restaurant beträgt die mittlere Wartezeit \(2.5\) Minuten. Auch hier gilt die oben angegebene Dichtefunktion.
+              \begin{enumerate}
+                  \item Zeigen Sie, dass \(\lambda=0.4\) ist.
+                  \item Wie wahrscheinlich ist eine Wartezeit von mindestens vier Minuten?
+                  \item Wie wahrscheinlich ist es, innerhalb der ersten zwei Minuten bedient zu werden?
+                  \item Wer länger als eine bestimmte Zeit wartet, soll einen Hamburger gratis erhalten. Die Leiterin möchte höchstens \(2\,\%\) der Kundschaft einen Hamburger schenken. Was sollte im Inserat stehen?
+              \end{enumerate}
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\subsubsection*{Lösungen}
+\begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[width=.47\linewidth,height=4.5cm,axis lines=left,
+                title={1a) \(\lambda=0.07\)},xlabel={\(t\)},ylabel={\(f(t)\)},
+                xmin=0,xmax=64,ymin=0,ymax=.08,xtick={0,15,30,45,60},
+                ytick={0.02,0.04,0.06},scaled ticks=false,tick label style={font=\small,/pgf/number format/fixed}]
+            \addplot[blue!55!black,thick,domain=0:60,samples=80] {0.07*exp(-0.07*x)};
+        \end{axis}
+    \end{tikzpicture}\hfill
+    \begin{tikzpicture}
+        \begin{axis}[width=.47\linewidth,height=4.5cm,axis lines=middle,
+                title={3a) \(\lambda=0.2\)},xlabel={\(t\)},ylabel={\(f(t)\)},
+                xmin=-4,xmax=26,ymin=-.02,ymax=.24,xtick={5,10,15,20,25},
+                ytick={0.1,0.2},tick label style={font=\small}]
+            \addplot[blue!55!black,thick] coordinates {(-4,0) (0,0)};
+            \addplot[blue!55!black,thick,domain=0:25,samples=80] {0.2*exp(-0.2*x)};
+            \addplot[only marks,mark=*,blue!55!black] coordinates {(0,.2)};
+            \addplot[only marks,mark=*,mark options={fill=white},blue!55!black] coordinates {(0,0)};
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item \begin{enumerate}
+              \item Kurze Wartezeiten sind häufiger als lange Wartezeiten.
+              \item \(1-e^{-4.2}\approx98.50\,\%\) der Anrufe werden innerhalb einer Stunde beantwortet.
+              \item \(P(T\leq t)=1-e^{-0.07t}\) für \(t\geq0\).
+              \item \(1\). Im Modell wird ein Anruf mit Wahrscheinlichkeit \(1\) irgendwann beantwortet.
+          \end{enumerate}
+          % \item \begin{enumerate}
+          %           \item \(A_i=f(\bar t_i)\,\Delta t\)
+          %           \item \(W_i\approx N\,\bar t_i\,f(\bar t_i)\,\Delta t\)
+          %           \item \(W\approx N\displaystyle\sum_{i=1}^n\bar t_i\,f(\bar t_i)\,\Delta t,\qquad
+          %                 \overline{T}\approx\displaystyle\sum_{i=1}^n\bar t_i\,f(\bar t_i)\,\Delta t\)
+          %       \end{enumerate}
+    \item \begin{enumerate}
+              \item Siehe Graph rechts oben.
+              \item \(1-e^{-0.2}\approx18.13\,\%\)
+              \item \(e^{-1}\approx36.79\,\%\)
+              \item \(\mu=5\) Minuten. Einzelne lange Wartezeiten heben den Mittelwert über den Median.
+
+              \item \(m=5\ln 2\approx3.47\) Minuten.
+          \end{enumerate}
+    \item \begin{enumerate}
+              \item \(\lambda=0.4\)
+              \item \(e^{-1.6}\approx20.19\,\%\)
+              \item \(1-e^{-0.8}\approx55.07\,\%\)
+              \item Mindestgrenze \(2.5\ln 50\approx9.78\) Minuten.
+                    «Wer länger als 10 Minuten wartet, erhält einen Hamburger gratis.»
+          \end{enumerate}
+\end{enumerate}

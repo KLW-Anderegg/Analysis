@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=.23cm,y=.23cm,z={(-.155cm,.155cm)},>=stealth,
+    line join=round,line cap=round,font=\normalsize]
+    \definecolor{kante}{HTML}{205675}
+    \definecolor{quader}{HTML}{AC4614}
+    \pgfmathsetmacro{\ende}{sqrt(20*20)}
+    \def\stelle{14}
+    \def\breite{1.5}
+    \pgfmathsetmacro{\hoehe}{\stelle^2/20}
+    % Parabolische Fahrfläche und vordere Stirnfläche
+    \fill[blue!8] (0,0,0) plot[domain=0:\ende,samples=61] (\x,{\x*\x/20},0)
+        -- (\ende,0,0) -- cycle;
+    \fill[blue!17] (0,0,0) plot[domain=0:\ende,samples=61] (\x,{\x*\x/20},0)
+        -- (\ende,20,10) -- plot[domain=\ende:0,samples=61] (\x,{\x*\x/20},10) -- cycle;
+    \draw[kante,dashed] (0,0,10) -- (\ende,0,10) -- (\ende,20,10)
+        (\ende,0,10) -- (\ende,0,0);
+    \draw[kante,thick] (0,0,0) -- node[below left] {$10\,\mathrm{m}$} (0,0,10)
+        plot[domain=0:\ende,samples=61] (\x,{\x*\x/20},10)
+        -- (\ende,20,0) -- node[right] {$20\,\mathrm{m}$} (\ende,0,0);
+    \draw[->] (0,-2) -- (0,31) node[left] {$y$};
+    % Näherungsquader mit linker Stützstelle x
+    \begin{scope}[shift={(\stelle,0,0)}]
+        \fill[orange!40,fill opacity=.85] (0,0,0) -- (0,0,10) -- (0,\hoehe,10) -- (0,\hoehe,0) -- cycle;
+        \draw[quader,dashed] (0,0,0) -- (0,0,10) -- (0,\hoehe,10)
+            (0,0,10) -- (\breite,0,10) -- (\breite,\hoehe,10)
+            (\breite,0,10) -- (\breite,0,0);
+        \draw[quader,fill=orange!24] (0,\hoehe,0) -- (0,\hoehe,10)
+            -- (\breite,\hoehe,10) -- (\breite,\hoehe,0) -- cycle;
+        \draw[quader,fill=orange!75] (0,0,0) rectangle (\breite,\hoehe,0);
+        \node[below left] at (0,0,0) {$x$};
+        \draw[<-] (.75,-.2) -- (3.3,-2.75) node[right] {$\Delta x$};
+    \end{scope}
+    \draw[kante,thick] plot[domain=-4:21.6,samples=80] (\x,{\x*\x/20},0)
+        node[right] {$y=0.05x^2$};
+    \draw[->] (-11,0) -- (33,0) node[below] {$x$};
+    \node[below right] at (0,0) {$0$};
+\end{tikzpicture}

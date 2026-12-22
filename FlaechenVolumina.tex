@@ -294,7 +294,7 @@ Mit bestimmten Integralen können nicht bloss Flächeninhalte berechnet werden, 
     {Merksatz}{}
     Das Volumen eines Körpers ist das Integral über die Querschnittsfläche.
     \begin{center}
-        \includegraphics[width = 0.5\textwidth]{media/querschnitt.png}
+        \input{media/querschnitt.tex}
     \end{center}
     \[ V = \int_a^b A(x) \, dx\]
 \end{satz}
@@ -433,7 +433,7 @@ In diesem Abschnitt werden Sie Volumen von Körpern berechnen, die nicht aus der
     {Das Volumen der Quarterpipe}{quarterpipe}
     Um das Volumen einer Quarterpipe zu berechnen, wird diese in ein Koordinatensystem eingebettet. Dabei modellieren wir die Quarterpipe als einen Körper, der dadurch entsteht, dass man die Parabel \(y=\frac{1}{20} x^2\) senkrecht zur \(xy\)-Ebene verschiebt. Den Körper approximieren wir durch dünne Quader, deren Grundflächen Querschnitte der Quarterpipe sind.
     \begin{center}
-        \includegraphics[width = 0.5 \textwidth]{media/quarterpipe.png}
+        \resizebox{0.5\textwidth}{!}{\input{media/quarterpipe.tex}}
     \end{center}
     \begin{enumerate}
         \item Berechnen Sie den Flächeninhalt \(A(x)\) eines Querschnitts der Quarterpipe im Abstand \(x\) vom Ursprung.
@@ -446,33 +446,27 @@ In diesem Abschnitt werden Sie Volumen von Körpern berechnen, die nicht aus der
     {Keil aus Baumstamm}{keil}
     Aus einem zylindrischen Baumstamm wird durch zwei ebene Schnitte ein Keil herausgeschlagen. Der Baumstamm habe einen Durchmesser von \(\SI{40}{\centi\metre}\). Die eine Schnittebene ist senkrecht zur Zylinderachse und die andere ist gegenüber dieser Ebene um \(30^\circ\) geneigt. Beide Ebenen schneiden sich längs eines Kreisdurchmessers.
     \begin{center}
-        \includegraphics[width = 0.5 \textwidth]{media/keilBaumstamm.png}
+        \resizebox{0.5\textwidth}{!}{\input{media/keilBaumstamm.tex}}
     \end{center}
 
     Berechnen Sie das Volumen des herausgeschnittenen Keils.
 \end{ueb}
 
-%% Benötigt so partielle Integration
-% \begin{ueb}
-%     {Tarp}{tarp}
-%     Betrachten Sie die Abbildung. Eine Gerade in der \(xy\)-Ebene ist durch die Gleichung
-%     \[
-%         y = g(x) = 1-x
-%     \]
-%     gegeben. Sie schneidet die \(x\)-Achse in \(A\) und die \(y\)-Achse in \(B\). In der \(xz\)-Ebene ist der Graph der Funktion
-%     \[
-%         z = f(x) = e^{-x}
-%     \]
-%     gegeben. Er schneidet die \(z\)-Achse in \(C\).
+\begin{ueb}
+    {Tarp}{tarp}
+    \begin{minipage}{0.59\linewidth}
+        Betrachten Sie die Abbildung. Eine Gerade in der \(xy\)-Ebene ist durch die Gleichung \(y = g(x) = 1-x\) gegeben. Sie schneidet die \(x\)-Achse in \(A\) und die \(y\)-Achse in \(B\). In der \(xz\)-Ebene ist der Graph der Funktion \(z = f(x) = e^{-x}\) gegeben. Er schneidet die \(z\)-Achse in \(C\).
 
-%     Punkt \(D\) hat die gleiche \(x\)-Koordinate wie \(A\) und liegt auf dem Graphen von \(f\). Die Punkte auf den Graphen von \(g\) und \(f\) werden durch Strecken parallel zur \(yz\)-Ebene verbunden. Dadurch entsteht eine gekrümmte Fläche \(ABCD\).
-
-%     Berechnen Sie das Volumen des Körpers, der durch die Fläche \(ABCD\) und die drei Koordinatenebenen begrenzt wird.
-%     \begin{center}
-%         \includegraphics[width = 0.5 \textwidth]{media/Tarp.png}
-%     \end{center}
-
-% \end{ueb}
+    Punkt \(D\) hat die gleiche \(x\)-Koordinate wie \(A\) und liegt auf dem Graphen von \(f\). Die Punkte auf den Graphen von \(g\) und \(f\) werden durch Strecken parallel zur \(yz\)-Ebene verbunden. Dadurch entsteht eine gekrümmte Fläche \(ABCD\).
+    \end{minipage}\hfill
+    \begin{minipage}{0.38\linewidth}
+        \resizebox{\linewidth}{!}{\input{media/tarp.tex}}
+    \end{minipage}
+    \begin{enumerate}
+        \item[a)] Zeigen Sie, dass \(F(x)=xe^{-x}\) eine Stammfunktion von \((1-x)e^{-x}\) ist.
+        \item[b)] Berechnen Sie das Volumen des Körpers, der durch die Fläche \(ABCD\) und die drei Koordinatenebenen begrenzt wird.
+    \end{enumerate}
+\end{ueb}
 \clearpage
 \emph{Lösungen:}
 \Cref{uebng:quarterpipe}:
@@ -519,6 +513,23 @@ Also
     =\frac{16000\sqrt{3}}{9}\,\si{\centi\metre\cubed}
     \approx \SI{3079}{\centi\metre\cubed}
 \]
+
+\Cref{uebng:tarp}
+
+\begin{enumerate}
+    \item[a)] Nach der Produktregel gilt \(F'(x)=e^{-x}-xe^{-x}=(1-x)e^{-x}\).
+    \item[b)] Für \(0 \leq x < 1\) ist der Querschnitt parallel zur \(yz\)-Ebene ein rechtwinkliges Dreieck.
+        Seine Katheten haben die Längen \(g(x)=1-x\) und \(f(x)=e^{-x}\). Damit gilt
+        \[
+            A(x)=\frac{1}{2}(1-x)e^{-x}.
+        \]
+        Mit der Stammfunktion aus a) beträgt das Volumen
+        \[
+            V=\int_0^1 A(x)\,dx
+            =\frac{1}{2}\left[xe^{-x}\right]_0^1
+            =\frac{1}{2e}\approx 0.184.
+        \]
+\end{enumerate}
 
 
 

@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,>=stealth]
+    \definecolor{rand}{HTML}{205675}
+    \definecolor{schnitt}{HTML}{A73C12}
+    % Querschnitte in parallelen Ebenen senkrecht zur x-Achse
+    \def\vorderkante{(0,1) .. controls (-.86,1) and (-.30,.25) .. (-.47,-.12)
+        .. controls (-.78,-.78) and (-.44,-1) .. (0,-1)}
+    \def\hinterkante{(0,-1) .. controls (.66,-1) and (.72,-.62) .. (.46,-.15)
+        .. controls (.26,.22) and (.78,1) .. (0,1)}
+    \draw[->] (0,0) -- (0,2.65) node[right] {$y$};
+    \draw[->] (0,0) -- (-.68,-.85) node[left] {$z$};
+    \begin{scope}[yslant=-.055]
+        \tikzset{koerper/.style={top color=blue!19!white,middle color=cyan!7!white,bottom color=blue!29!white}}
+        \path[koerper,
+              draw=rand,line width=.7pt]
+            (1.25,2.1) .. controls (2.1,2.1) and (2.52,1.44) .. (3.65,1.44)
+            .. controls (4.6,1.44) and (5.24,1.83) .. (6.15,1.83)
+            -- (6.15,-1.83) .. controls (5.24,-1.83) and (4.6,-1.44) .. (3.65,-1.44)
+            .. controls (2.52,-1.44) and (2.1,-2.1) .. (1.25,-2.1) -- cycle;
+        \foreach \pos/\hoehe/\farbe/\randstil in {1.25/2.1/koerper/dashed,6.15/1.83/cyan!19!white/solid}{
+            \begin{scope}[shift={(\pos,0)},yscale=\hoehe]
+                \fill[\farbe] \vorderkante \hinterkante;
+                \draw[rand,line width=.8pt] \vorderkante;
+                \draw[rand,line width=.8pt,\randstil] \hinterkante;
+            \end{scope}
+        }
+        \begin{scope}[shift={(3.65,0)},yscale=1.44]
+            \fill[orange!50!white] \vorderkante \hinterkante;
+            \draw[schnitt,line width=1.1pt] \vorderkante;
+            \draw[schnitt,line width=1.1pt,dashed] \hinterkante;
+        \end{scope}
+        \draw[schnitt] (3.65,1.44) -- (3.65,1.87) node[above] {$A(x)$};
+        \draw (0,0) -- (.85,0);
+        \draw[densely dashed] (.85,0) -- (6.57,0);
+        \draw[->] (6.57,0) -- (7.45,0) node[above] {$x$};
+        \foreach \pos/\wert in {1.25/a,3.65/x,6.15/b}
+            \fill (\pos,0) circle (1.5pt) node[below=2pt] {$\wert$};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x={(-1.65cm,-.95cm)},y={(2.85cm,-1.65cm)},z={(0cm,3.35cm)},>=stealth,line join=round]
+    \definecolor{kante}{HTML}{205675}
+    \coordinate (A) at (1,0,0);
+    \coordinate (B) at (0,1,0);
+    \coordinate (C) at (0,0,1);
+    \coordinate (D) at (1,0,{exp(-1)});
+    \fill[blue!12] (A) -- (B) -- (C) -- plot[domain=0:1,samples=50] (\x,0,{exp(-\x)}) -- cycle;
+    \foreach \i in {1,...,9}{
+        \pgfmathsetmacro{\t}{\i/10}
+        \draw[kante!75] (\t,{1-\t},0) -- (\t,0,{exp(-\t)});
+    }
+    \draw[gray,dashed] (A) -- (0,0,0) -- (B) (0,0,0) -- (C);
+    \draw[->] (A) -- (1.55,0,0) node[left] {$x$};
+    \draw[->] (B) -- (0,1.25,0) node[right] {$y$};
+    \draw[->] (C) -- (0,0,1.2) node[right] {$z$};
+    \draw[kante,thick] (A) -- node[below] {$g$} (B) -- (C)
+        -- plot[domain=0:1,samples=50] (\x,0,{exp(-\x)}) -- cycle;
+    \node[left] at (.5,0,{exp(-.5)}) {$f$};
+    \node[below] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[left] at (C) {$C$};
+    \node[left] at (D) {$D$};
+\end{tikzpicture}
